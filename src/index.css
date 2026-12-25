@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-success: #15803d;
+  --color-on-success: #ffffff;
+  --color-success-container: #dcfce7;
+  --color-on-success-container: #14532d;
+
+  --color-warning: #b45309;
+  --color-on-warning: #ffffff;
+  --color-warning-container: #fef3c7;
+  --color-on-warning-container: #78350f;
+
+  --color-primary: var(--cf-primary);
+  --color-on-primary: var(--cf-on-primary);
+  --color-primary-container: var(--cf-primary-container);
+  --color-on-primary-container: var(--cf-on-primary-container);
+
+  --color-secondary: var(--cf-secondary);
+  --color-on-secondary: var(--cf-on-secondary);
+  --color-secondary-container: var(--cf-secondary-container);
+  --color-on-secondary-container: var(--cf-on-secondary-container);
+
+  --color-tertiary: var(--cf-tertiary);
+  --color-on-tertiary: var(--cf-on-tertiary);
+  --color-tertiary-container: var(--cf-tertiary-container);
+  --color-on-tertiary-container: var(--cf-on-tertiary-container);
+
+  --color-error: var(--cf-error);
+  --color-on-error: var(--cf-on-error);
+  --color-error-container: var(--cf-error-container);
+  --color-on-error-container: var(--cf-on-error-container);
+
+  --color-background: var(--cf-surface);
+  --color-surface: var(--cf-surface);
+  --color-surface-dim: var(--cf-surface-dim);
+  --color-surface-lowest: var(--cf-surface-lowest);
+  --color-surface-low: var(--cf-surface-low);
+  --color-surface-container: var(--cf-surface-container);
+  --color-surface-high: var(--cf-surface-high);
+  --color-surface-highest: var(--cf-surface-highest);
+  --color-on-surface: var(--cf-on-surface);
+  --color-on-surface-variant: var(--cf-on-surface-variant);
+  --color-outline: var(--cf-outline);
+  --color-outline-variant: var(--cf-outline-variant);
+
+  --color-success-bg: var(--cf-success-container);
+  --color-success-fg: var(--cf-on-success-container);
+  --color-warning-bg: var(--cf-warning-container);
+  --color-warning-fg: var(--cf-on-warning-container);
+
+  --font-display: "Wix Madefor Display", system-ui, sans-serif;
+  --font-headline: "Wix Madefor Display", system-ui, sans-serif;
+  --font-title: "Instrument Sans", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-label: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --cf-primary: #004ca3;
+  --cf-on-primary: #ffffff;
+  --cf-primary-container: #0b63ce;
+  --cf-on-primary-container: #dde6ff;
+
+  --cf-secondary: #4a5e88;
+  --cf-on-secondary: #ffffff;
+  --cf-secondary-container: #bacfff;
+  --cf-on-secondary-container: #435881;
+
+  --cf-tertiary: #873600;
+  --cf-on-tertiary: #ffffff;
+  --cf-tertiary-container: #ae4700;
+  --cf-on-tertiary-container: #ffe0d3;
+
+  --cf-error: #ba1a1a;
+  --cf-on-error: #ffffff;
+  --cf-error-container: #ffdad6;
+  --cf-on-error-container: #93000a;
+
+  --cf-surface: #f9f9ff;
+  --cf-surface-dim: #d8d9e3;
+  --cf-surface-lowest: #ffffff;
+  --cf-surface-low: #f2f3fd;
+  --cf-surface-container: #ecedf7;
+  --cf-surface-high: #e7e8f1;
+  --cf-surface-highest: #e1e2eb;
+  --cf-on-surface: #191b22;
+  --cf-on-surface-variant: #424753;
+  --cf-outline: #727784;
+  --cf-outline-variant: #c2c6d5;
+
+  --cf-success-container: #dcfce7;
+  --cf-on-success-container: #14532d;
+  --cf-warning-container: #fef3c7;
+  --cf-on-warning-container: #78350f;
+}
+
+.dark {
+  color-scheme: dark;
+  --cf-primary: #adc6ff;
+  --cf-on-primary: #002e69;
+  --cf-primary-container: #0b63ce;
+  --cf-on-primary-container: #dde6ff;
+
+  --cf-secondary: #b2c6f6;
+  --cf-on-secondary: #1a3057;
+  --cf-secondary-container: #32466f;
+  --cf-on-secondary-container: #dce6ff;
+
+  --cf-tertiary: #ffb693;
+  --cf-on-tertiary: #561f00;
+  --cf-tertiary-container: #ae4700;
+  --cf-on-tertiary-container: #ffe0d3;
+
+  --cf-error: #ffb4ab;
+  --cf-on-error: #690005;
+  --cf-error-container: #93000a;
+  --cf-on-error-container: #ffdad6;
+
+  --cf-surface: #11131a;
+  --cf-surface-dim: #0b0e14;
+  --cf-surface-lowest: #191b22;
+  --cf-surface-low: #1d2026;
+  --cf-surface-container: #22262e;
+  --cf-surface-high: #272a31;
+  --cf-surface-highest: #32353c;
+  --cf-on-surface: #e1e2eb;
+  --cf-on-surface-variant: #c2c6d5;
+  --cf-outline: #8c909f;
+  --cf-outline-variant: #383c47;
+
+  --cf-success-container: #133522;
+  --cf-on-success-container: #86efac;
+  --cf-warning-container: #3d2809;
+  --cf-on-warning-container: #fcd34d;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--cf-surface);
+    color: var(--cf-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  select,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
